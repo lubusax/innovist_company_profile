@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onesto Labs (Innovist) - Company Report</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F7F7F7;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .brand-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid transparent;
+        }
+        .brand-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .brand-bare-anatomy { border-color: #F8B195; }
+        .brand-chemist-at-play { border-color: #F67280; }
+        .brand-sunscoop { border-color: #C06C84; }
+        .brand-vinci-botanicals { border-color: #6C5B7B; }
+
+        .flowchart-step {
+            background-color: #ffffff;
+            border: 2px solid #6C5B7B;
+            color: #6C5B7B;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        .flowchart-arrow {
+            font-size: 2.5rem;
+            color: #C06C84;
+            line-height: 1;
+            font-weight: 900;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-[#00B8A9] text-white p-8 text-center rounded-b-3xl shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-black tracking-tight">The Science of Beauty: An Onesto Labs Analysis</h1>
+        <p class="mt-4 text-lg max-w-3xl mx-auto">A deep dive into the rapid growth, brand strategy, and market positioning of Innovist, the science-first personal care house founded in 2018.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="financials" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#6C5B7B]">Explosive Growth & Financial Health</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">Onesto Labs has demonstrated remarkable financial momentum since its inception, positioning itself as a significant player in the direct-to-consumer personal care space.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <span class="text-sm font-semibold text-gray-500">Compounded Annual Growth Rate (CAGR)</span>
+                    <div class="text-8xl font-black text-[#00B8A9] my-4">226%</div>
+                    <p class="text-gray-600">This staggering growth rate in the year leading to March 2023 underscores the company's successful market penetration and consumer acceptance.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Revenue Trajectory & Forward Outlook</h3>
+                     <p class="text-center text-sm text-gray-500 mb-4">The company's revenue growth reflects its expanding operations and brand recognition, with ambitious targets for future performance.</p>
+                    <div class="chart-container h-64 md:h-80">
+                        <canvas id="revenueChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="brands" class="mb-12">
+             <h2 class="text-3xl font-bold text-center mb-2 text-[#6C5B7B]">A Science-First House of Brands</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">Innovist operates a portfolio of distinct brands, each targeting specific consumer needs with a shared ethos of clean ingredients, clinical testing, and transparency.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="brand-card brand-bare-anatomy">
+                    <h4 class="text-2xl font-bold mb-2">Bare Anatomy</h4>
+                    <p class="text-sm text-gray-600">Specializing in advanced, data-driven hair care solutions, offering products tailored to specific hair concerns like growth, frizz, and damage repair.</p>
+                </div>
+                <div class="brand-card brand-chemist-at-play">
+                    <h4 class="text-2xl font-bold mb-2">Chemist at Play</h4>
+                    <p class="text-sm text-gray-600">A skincare line focused on active ingredients like ceramides, salicylic acid, and Vitamin C to address concerns from acne to hyperpigmentation.</p>
+                </div>
+                <div class="brand-card brand-sunscoop">
+                    <h4 class="text-2xl font-bold mb-2">SunScoop</h4>
+                    <p class="text-sm text-gray-600">A dedicated sunscreen brand offering a variety of formulations (creams, gels, sticks) to promote daily sun protection for all skin types.</p>
+                </div>
+                 <div class="brand-card brand-vinci-botanicals">
+                    <h4 class="text-2xl font-bold mb-2">Vinci Botanicals</h4>
+                    <p class="text-sm text-gray-600">A brand that combines natural botanical ingredients with scientific formulation to create effective and gentle personal care products.</p>
+                </div>
+            </div>
+             <div class="bg-white rounded-lg shadow-md p-6 md:col-span-2">
+                <h3 class="text-xl font-bold text-center mb-4">Product Portfolio Focus</h3>
+                 <p class="text-center text-sm text-gray-500 mb-4">The product assortment across all brands shows a strong emphasis on high-demand categories like targeted skincare and specialized hair treatments.</p>
+                <div class="chart-container h-80">
+                    <canvas id="categoryDonutChart"></canvas>
+                </div>
+            </div>
+        </section>
+        
+        <section id="ownership" class="mb-12">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#6C5B7B]">Ownership & Investment Structure</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">The company's cap table reflects a healthy mix of founder control, venture capital backing, and strategic angel investment, providing a solid foundation for growth.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Shareholder Breakdown</h3>
+                    <p class="text-center text-sm text-gray-500 mb-4">The majority ownership by founders ensures a continued focus on the company's original vision, supported by institutional and individual investors.</p>
+                    <div class="chart-container">
+                        <canvas id="ownershipPieChart"></canvas>
+                    </div>
+                </div>
+                 <div class="bg-white rounded-lg shadow-md p-6 text-center flex flex-col justify-center h-full">
+                    <span class="text-sm font-semibold text-gray-500">Pre-Series A Funding (Sep 2021)</span>
+                    <div class="text-7xl font-black text-[#F67280] my-4">$2.5M</div>
+                    <p class="text-gray-600">This key funding round, led by 72 Ventures and supported by existing investors, was pivotal for scaling R&D, manufacturing, and distribution capabilities.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="market" class="mb-12">
+             <h2 class="text-3xl font-bold text-center mb-2 text-[#6C5B7B]">The Indian Skincare Market Opportunity</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">Onesto Labs is strategically positioned within a rapidly expanding Indian skincare and cosmetics market, driven by increasing consumer awareness and demand for targeted solutions.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                    <span class="text-base font-semibold text-gray-500">Market Size (2024)</span>
+                    <div class="text-6xl font-black text-[#F8B195] my-2">$8.78B</div>
+                    <span class="text-base font-semibold text-gray-500">Projected Market Size (2033)</span>
+                    <div class="text-6xl font-black text-[#C06C84] my-2">$17.69B</div>
+                     <p class="text-gray-600 mt-4">The market is forecasted to grow at a CAGR of 8.43%, presenting a massive runway for growth for innovative brands like those under the Innovist umbrella.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="text-xl font-bold text-center mb-4">Key Market Segments by Share</h3>
+                    <p class="text-center text-sm text-gray-500 mb-4">Facial care products represent over half of the market, validating Onesto Labs' strong focus on skincare through its 'Chemist at Play' and 'SunScoop' brands.</p>
+                    <div class="chart-container h-80">
+                        <canvas id="marketSegmentChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="ethos">
+             <h2 class="text-3xl font-bold text-center mb-2 text-[#6C5B7B]">The Innovist Ethos: A Process View</h2>
+            <p class="text-center text-gray-600 max-w-2xl mx-auto mb-8">The company's core philosophy is built on a vertically integrated process that ensures quality, transparency, and efficacy from concept to consumer.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4">
+                <div class="flowchart-step">In-House R&D</div>
+                <div class="flowchart-arrow transform md:-rotate-0">&rarr;</div>
+                <div class="flowchart-step">Science-Backed Formulation</div>
+                <div class="flowchart-arrow transform md:-rotate-0">&rarr;</div>
+                <div class="flowchart-step">Clinical Testing</div>
+                <div class="flowchart-arrow transform md:-rotate-0">&rarr;</div>
+                <div class="flowchart-step">In-House Manufacturing</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="text-center p-6 mt-12 bg-gray-800 text-white">
+        <p>ONESTO LABS PRIVATE LIMITED | CIN: U74999DL2018PTC340749 | Incorporated: Oct 18, 2018</p>
+        <p class="text-xs text-gray-400 mt-2">This infographic was generated based on publicly available financial and corporate data.</p>
+    </footer>
+
+    <script>
+        const energeticPalette = {
+            teal: '#00B8A9',
+            peach: '#F8B195',
+            coral: '#F67280',
+            rose: '#C06C84',
+            purple: '#6C5B7B',
+            lightGray: '#F7F7F7'
+        };
+
+        function wrapLabels(label, maxLength) {
+            const words = label.split(' ');
+            let line = '';
+            const lines = [];
+            for (let i = 0; i < words.length; i++) {
+                const testLine = line + words[i] + ' ';
+                if (testLine.length > maxLength && i > 0) {
+                    lines.push(line.trim());
+                    line = words[i] + ' ';
+                } else {
+                    line = testLine;
+                }
+            }
+            lines.push(line.trim());
+            return lines;
+        }
+        
+        const tooltipTitleCallback = {
+            plugins: {
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    }
+                },
+                legend: {
+                    labels: {
+                        color: energeticPalette.purple,
+                        font: {
+                           size: 14
+                        }
+                    }
+                }
+            }
+        };
+
+        const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+        new Chart(revenueCtx, {
+            type: 'line',
+            data: {
+                labels: ['FY 2022 (Est.)', 'FY 2023', 'FY 2024 (Target)'],
+                datasets: [{
+                    label: 'Revenue (in ₹ Cr)',
+                    data: [12.05, 39.3, 60],
+                    backgroundColor: 'rgba(0, 184, 169, 0.2)',
+                    borderColor: energeticPalette.teal,
+                    pointBackgroundColor: energeticPalette.teal,
+                    pointBorderColor: '#fff',
+                    pointHoverBackgroundColor: '#fff',
+                    pointHoverBorderColor: energeticPalette.teal,
+                    fill: true,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Revenue (₹ Cr)', color: energeticPalette.purple }
+                    },
+                    x: {
+                         title: { display: true, text: 'Financial Year', color: energeticPalette.purple }
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+
+        const categoryDonutCtx = document.getElementById('categoryDonutChart').getContext('2d');
+        new Chart(categoryDonutCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Skincare (Actives)', 'Hair Care', 'Sun Care', 'Body Care'],
+                datasets: [{
+                    label: 'Product Categories',
+                    data: [45, 30, 15, 10],
+                    backgroundColor: [
+                        energeticPalette.coral,
+                        energeticPalette.peach,
+                        energeticPalette.rose,
+                        energeticPalette.purple
+                    ],
+                    borderColor: energeticPalette.lightGray,
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '60%',
+                ...tooltipTitleCallback
+            }
+        });
+
+        const ownershipPieCtx = document.getElementById('ownershipPieChart').getContext('2d');
+        new Chart(ownershipPieCtx, {
+            type: 'pie',
+            data: {
+                labels: ['Founders', 'Funds', 'Angel Investors', 'Enterprises'],
+                datasets: [{
+                    label: 'Shareholding %',
+                    data: [49.73, 39.05, 5.75, 1.17],
+                    backgroundColor: [
+                        energeticPalette.teal,
+                        energeticPalette.rose,
+                        energeticPalette.peach,
+                        energeticPalette.purple
+                    ],
+                    borderColor: energeticPalette.lightGray,
+                    borderWidth: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                ...tooltipTitleCallback
+            }
+        });
+
+        const marketSegmentCtx = document.getElementById('marketSegmentChart').getContext('2d');
+        const originalLabels = ['Facial Care', 'Products for Oily Skin', 'Hair Care', 'Body Care & Other'];
+        const wrappedLabels = originalLabels.map(label => wrapLabels(label, 16));
+
+        new Chart(marketSegmentCtx, {
+            type: 'bar',
+            data: {
+                labels: wrappedLabels,
+                datasets: [{
+                    label: 'Market Share %',
+                    data: [52.7, 30, 10, 7.3],
+                    backgroundColor: [
+                        energeticPalette.peach,
+                        energeticPalette.coral,
+                        energeticPalette.rose,
+                        energeticPalette.purple
+                    ],
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: { display: true, text: 'Market Share (%)', color: energeticPalette.purple }
+                    }
+                },
+                ...tooltipTitleCallback
+            }
+        });
+
+    </script>
+</body>
+</html>
